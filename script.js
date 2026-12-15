@@ -1,6 +1,6 @@
 const folderName = "smartphones";
 let products;
-fetch(`data/${folderName}/products.json`).then(res => res.json()).then(data => {
+fetch(`data/smartphones/products.json`).then(res => res.json()).then(data => {
   console.log(data);
   products = data.products;
 
@@ -40,7 +40,7 @@ function createProductCard(product) {
     // je construit mon bout de template
     let template = ` 
         <article class="product-card">
-          <a href="product.html" class="product-link">
+          <a href="product.html?id=${products.id}" class="product-link">
             <div class="product-image">
               <img src="${products.thumbnail}" alt="">
 
