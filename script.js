@@ -10,20 +10,56 @@ fetch(`data/smartphones/products.json`).then(res => res.json()).then(data => {
 
   // je recupere tous les boutons de favoris dans le document (classe speciale)
   // let boutons
-  
- let boutonFavori = document.querySelectorAll(".favorite-button")
+
+  let boutonFavori = document.querySelectorAll(".favorite-button")
 
   boutonFavori.forEach(bouton => {
     // pour chacun des bouton je pose un ecouteur d'evenement click
-  bouton.addEventListener("click", () =>{
-    // dans l'event listerner  : je remonte deux fois au parent
-  let article = bouton.closest(".product-card")
-  // j'affiche et je masque la classe qui permet d'afficher la couleur dans les boutons favoris
-  article.classList.toggle("is-favorite")
-  });
-  
+    bouton.addEventListener("click", () => {
+      // dans l'event listerner  : je remonte deux fois au parent
+      let article = bouton.closest(".product-card")
+      // j'affiche et je masque la classe qui permet d'afficher la couleur dans les boutons favoris
+      article.classList.toggle("is-favorite")
+
+    });
+
+
+
+  })
+  /*----------------------------------------
+  GESTOIN DE LA LSITE DEROULANTE
+  -------------------------------------------*/
+
+  // filtre par catégorie : 
+  // je recupere la liste déroulante qui permet de filtrer par categorie
+  let categorieFilter = document.getElementById("sort-products")
+  console.log(categorieFilter)
+  categorieFilter.addEventListener("change", () => {
+    console.log(categorieFilter.value)
+    let telephone = TriParCategorie(products, categorieFilter.value)
+    createProductCard(telephone)
+
   })
   
+    /*----------------------------------------
+  GESTOIN DE LA MARQUE SELECTIONNER
+  -------------------------------------------*/
+  let boutonMarque= document.querySelectorAll("#marque input")
+  boutonMarque.forEach(marque => {
+    // je leur pose un ecouteur d'evenement (change)
+      marque.addEventListener("change", () =>{
+      // je recupere ce qu'a choisi l'utilisateur
+      let choixMarque = marque.value 
+      // j'apelle ma fonction qui filtre par marque
+      let telMarque = TriParMarque(products, choixMarque)
+      // elle me renvoie le tableau avec tous les "iphone" par exemple
+      // j'affiche le tableau
+      createProductCard(telMarque)
+      })
+      
+      
+  });
+
 });
 
 
@@ -34,7 +70,7 @@ function createProductCard(product) {
   // je recupere l'id qui correspond à la section concernée 
   let sectionproductsContainer = document.getElementById("productsContainer")
 
-
+  sectionproductsContainer.innerHTML = ""
 
   product.forEach(products => {
     // je construit mon bout de template
@@ -67,5 +103,35 @@ function createProductCard(product) {
     // je l'ajoute a ma section
     sectionproductsContainer.innerHTML += template
   });
+}
 
+// role : trier le tableau de produit en fonction du choix de l'utilisateur
+// parametre : tel ,le tableau de téléphone, et filtre la valeur du champs selectionné
+// retour : le tableau filtré
+function TriParCategorie(tel, filtre) {
+  if (filtre === "price-ascending") {
+    return tel.sort((a, b) => a.price - b.price)
+  }
+  else if (filtre === "price-descending") {
+    return tel.sort((a, b) => b.price - a.price)
+  }
+  else if (filtre === "rating-ascending") {
+    return tel.sort((a, b) => a.rating - b.rating)
+  }
+  else if (filtre === "rating-descending") {
+    return tel.sort((a, b) => b.rating - a.rating)
+  }
+  else if (filtre === "alphabetical") {
+    return tel.sort((a, b) => a.localeCompare(b.title, "fr"))
+  }
+  else {
+    return tel
+  }
+}
+
+// role : trier le tableau de produit en fonction du choix de l'utilisateur
+// parametre : tel ,le tableau de téléphone, et marque la valeur du champs selectionné
+// retour : la marque filtré
+function TriParMarque(tel, marque){
+  return tel.filter(t => t.brand === marque)
 }
