@@ -60,6 +60,23 @@ fetch(`data/smartphones/products.json`).then(res => res.json()).then(data => {
       
   });
 
+    /*----------------------------------------
+  GESTOIN DU PRODUIT RECHERCHER
+  -------------------------------------------*/
+
+      // filtre par nom (pendant que le visiteur tape)
+        // je recupere la barre de recherche
+        let recherche = document.getElementById("search-products")
+        recherche.addEventListener("input", () => {
+            let telephone = []
+            products.forEach(elt => {
+                if (elt.title.toLowerCase().includes(recherche.value.toLowerCase())) {
+                    telephone.push(elt)
+                }
+            })
+            createProductCard(telephone)
+        })
+
 });
 
 
